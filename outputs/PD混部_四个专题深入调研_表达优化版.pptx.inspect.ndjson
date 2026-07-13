@@ -1,0 +1,228 @@
+{"kind":"deck","id":"pr/3iecdg","name":"Deck"}
+{"kind":"layout","layoutId":"/ppt/slideMasters/slideMaster1.xml","name":"","type":"master","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"body","type":"body","textPreview":"Click to edit Master text styles | Second level | Third level | Fourth level | Fifth level"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout1.xml","name":"Title Slide","type":"title","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"subtitle","type":"subtitle","textPreview":"Click to edit Master subtitle style"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout2.xml","name":"Title and Content","type":"obj","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"content placeholder 2","textPreview":"Click to edit Master text styles | Second level | Third level | Fourth level | Fifth level"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout3.xml","name":"Section Header","type":"secHead","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"body","type":"body","textPreview":"Click to edit Master text styles"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout4.xml","name":"Two Content","type":"twoObj","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"content placeholder 2","textPreview":"Click to edit Master text styles | Second level | Third level | Fourth level | Fifth level"},{"name":"content placeholder 3","textPreview":"Click to edit Master text styles | Second level | Third level | Fourth level | Fifth level"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout5.xml","name":"Comparison","type":"twoTxTwoObj","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"body","type":"body","textPreview":"Click to edit Master text styles"},{"name":"content placeholder 3","textPreview":"Click to edit Master text styles | Second level | Third level | Fourth level | Fifth level"},{"name":"body","type":"body","textPreview":"Click to edit Master text styles"},{"name":"content placeholder 5","textPreview":"Click to edit Master text styles | Second level | Third level | Fourth level | Fifth level"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout6.xml","name":"Title Only","type":"titleOnly","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout7.xml","name":"Blank","type":"blank","placeholders":[{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout8.xml","name":"Content with Caption","type":"objTx","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"content placeholder 2","textPreview":"Click to edit Master text styles | Second level | Third level | Fourth level | Fifth level"},{"name":"body","type":"body","textPreview":"Click to edit Master text styles"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout9.xml","name":"Picture with Caption","type":"picTx","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"picture","type":"picture"},{"name":"body","type":"body","textPreview":"Click to edit Master text styles"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout10.xml","name":"Title and Vertical Text","type":"vertTx","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"body","type":"body","textPreview":"Click to edit Master text styles | Second level | Third level | Fourth level | Fifth level"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout11.xml","name":"Vertical Title and Text","type":"vertTitleAndTx","placeholders":[{"name":"title","type":"title","textPreview":"Click to edit Master title style"},{"name":"body","type":"body","textPreview":"Click to edit Master text styles | Second level | Third level | Fourth level | Fifth level"},{"name":"dateTime","type":"dateTime","textPreview":"1/27/13"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber","textPreview":"‹#›"}]}
+{"kind":"slide","id":"sl/y90nupkv","slide":1,"title":"POD-Attention：算子级融合 Prefill 与 Decode Attention，消除 Hybrid Batch 通道停顿","textShapes":31}
+{"kind":"textbox","id":"sh/547294r6","slide":1,"name":"TextBox 1","text":"POD-Attention：算子级融合 Prefill 与 Decode Attention，消除 Hybrid Batch 通道停顿","textPreview":"POD-Attention：算子级融合 Prefill 与 Decode Attention，消除 Hybrid Batch 通道停顿","textChars":67,"textLines":1,"bbox":[43.2,9.6,1190.4,40.32]}
+{"kind":"textbox","id":"sh/k3yl0zql","slide":1,"name":"TextBox 2","text":"ASPLOS 2025 · arXiv:2410.18038 | 权重流式加载主导 TPOT；attention 串行停顿进一步挤占 HBM→AI Core 通道带宽","textPreview":"ASPLOS 2025 · arXiv:2410.18038 | 权重流式加载主导 TPOT；attention 串行停顿进一步挤占 HBM→AI Core 通道带宽","textChars":83,"textLines":1,"bbox":[43.2,48,1190.4,24.96]}
+{"kind":"shape","id":"sh/7qp4be9c","slide":1,"name":"Rectangle 3","bbox":[43.2,74.88,1193.28,2.4]}
+{"kind":"shape","id":"sh/65g3298r","slide":1,"name":"Rectangle 4","bbox":[43.2,84.48,720,148.8]}
+{"kind":"shape","id":"sh/ts7md4r2","slide":1,"name":"Rectangle 5","bbox":[43.2,84.48,720,28.8]}
+{"kind":"textbox","id":"sh/sryl4zqx","slide":1,"name":"TextBox 6","text":"痛点：Hybrid Batch 中，Attention 串行占用 HBM→AI Core 通道","textPreview":"痛点：Hybrid Batch 中，Attention 串行占用 HBM→AI Core 通道","textChars":47,"textLines":1,"bbox":[52.8,84.48,706.56,28.8]}
+{"kind":"textbox","id":"sh/fu94fe98","slide":1,"name":"TextBox 7","text":"▸ 优化盲区：chunked prefill 仅优化 Linear/FFN 层；prefill 与 decode 的 attention 仍由独立 kernel 串行执行。\n▸ 通道冲突：权重流式加载已占满 HBM→AI Core 通道；Hybrid Batch 中，prefill attention 串行执行会进一步挤压 KV 读取带宽。\n▸ 边端放大：NPU 算核较少，attention 串行占比更高。面向 1M/10M 长上下文时，KV 读取量随上下文长度线性增长，attention stall 的影响进一步放大。","textPreview":"▸ 优化盲区：chunked prefill 仅优化 Linear/FFN 层；prefill 与 decode 的 attention 仍由独立 kernel 串行执行。 | ▸ 通道冲突：权重流式加载已占满 HBM→AI Core 通道；Hybrid Batch 中，p...","textChars":263,"textLines":3,"bbox":[54.72,119.04,696.96,105.6]}
+{"kind":"shape","id":"sh/utg3698n","slide":1,"name":"Rectangle 8","bbox":[43.2,242.88,720,192]}
+{"kind":"shape","id":"sh/wn6dc7eh","slide":1,"name":"Rectangle 9","bbox":[43.2,242.88,720,28.8]}
+{"kind":"textbox","id":"sh/hofulsf2","slide":1,"name":"TextBox 10","text":"实现原理：在同一算核上并发执行 Prefill 与 Decode Attention","textPreview":"实现原理：在同一算核上并发执行 Prefill 与 Decode Attention","textChars":42,"textLines":1,"bbox":[52.8,242.88,706.56,28.8]}
+{"kind":"textbox","id":"sh/ul4vaxgb","slide":1,"name":"TextBox 11","text":"▸ Fused Kernel：首个支持 Hybrid Batch 的 attention kernel，让 prefill 与 decode 在同一 NPU 算核上并发执行，而非轮流执行（右图 3）。\n▸ 资源互补：decode 约占 10% AI 算核，并以少量 HBM 带宽读取 KV；prefill 利用剩余算核和带宽完成计算，在同一次 kernel launch 内形成互补。\n▸ SM-aware CTA：根据 prefill/decode 的 tile size 与资源需求动态分配线程块，减少 warp 空闲。\n▸ 通道收益：融合后，prefill attention 不再独占 HBM→AI Core 通道，可与 decode 的 KV 读取重叠，为长上下文 KV 读取释放有效带宽。","textPreview":"▸ Fused Kernel：首个支持 Hybrid Batch 的 attention kernel，让 prefill 与 decode 在同一 NPU 算核上并发执行，而非轮流执行（右图 3）。 | ▸ 资源互补：decode 约占 10% AI 算核，并以少量 HB...","textChars":350,"textLines":4,"bbox":[54.72,277.44,696.96,148.8]}
+{"kind":"shape","id":"sh/vmdcj2xw","slide":1,"name":"Rectangle 12","bbox":[43.2,444.48,720,129.6]}
+{"kind":"shape","id":"sh/4r6dg7et","slide":1,"name":"Rectangle 13","bbox":[43.2,444.48,720,28.8]}
+{"kind":"textbox","id":"sh/5sfepcfe","slide":1,"name":"TextBox 14","text":"边端落地方式与预期收益","textPreview":"边端落地方式与预期收益","textChars":11,"textLines":1,"bbox":[52.8,444.48,706.56,28.8]}
+{"kind":"textbox","id":"sh/ipovexwn","slide":1,"name":"TextBox 15","text":"▸ 低成本替换：作为 attention backend 替换现有 Attention Kernel；上层 chunked prefill 调度逻辑不变，边端只需更新 kernel 库。\n▸ 提升通道利用率：消除 Hybrid Batch 的 attention stall，减少 1M/10M 长上下文下 attention 对 KV 读取通道的额外占用。\n▸ 大 Batch 收益更显著：Batch 越大，Hybrid Batch 中 attention stall 的绝对时间越长；消除 stall 后，每个 token 可获得更多有效通道时间。","textPreview":"▸ 低成本替换：作为 attention backend 替换现有 Attention Kernel；上层 chunked prefill 调度逻辑不变，边端只需更新 kernel 库。 | ▸ 提升通道利用率：消除 Hybrid Batch 的 attention sta...","textChars":276,"textLines":3,"bbox":[54.72,479.04,696.96,91.09]}
+{"kind":"shape","id":"sh/3qxwn2x8","slide":1,"name":"Rectangle 16","bbox":[43.2,635.52,720,34.56]}
+{"kind":"shape","id":"sh/sfqdkrep","slide":1,"name":"Rectangle 17","bbox":[43.2,635.52,4.8,34.56]}
+{"kind":"textbox","id":"sh/dgzetcfa","slide":1,"name":"TextBox 18","text":"判断  权重流式加载主导 TPOT，attention stall 是仍可优化的边际项；POD-Attention 可为长上下文 KV 读取释放通道带宽余量。","textPreview":"判断  权重流式加载主导 TPOT，attention stall 是仍可优化的边际项；POD-Attention 可为长上下文 KV 读取释放通道带宽余量。","textChars":79,"textLines":1,"bbox":[54.72,635.52,702.72,34.56]}
+{"kind":"shape","id":"sh/1cvuxc7e","slide":1,"name":"Rectangle 19","bbox":[43.2,672,720,23.04]}
+{"kind":"textbox","id":"sh/0bmd476t","slide":1,"name":"TextBox 20","text":"引用：[12] POD-Attention (ASPLOS'25, arXiv:2410.18038)","textPreview":"引用：[12] POD-Attention (ASPLOS'25, arXiv:2410.18038)","textChars":51,"textLines":1,"bbox":[50.88,672,706.56,23.04]}
+{"kind":"shape","id":"sh/zadcv2p8","slide":1,"name":"Rectangle 21","bbox":[782.4,84.48,456,336]}
+{"kind":"textbox","id":"sh/90ve1w7q","slide":1,"name":"TextBox 23","text":"图 3：Hybrid Batch Attention——串行执行（左）与 POD-Attention 融合（右）","textPreview":"图 3：Hybrid Batch Attention——串行执行（左）与 POD-Attention 融合（右）","textChars":56,"textLines":1,"bbox":[782.4,297.6,456,20]}
+{"kind":"textbox","id":"sh/nydczmpk","slide":1,"name":"TextBox 25","text":"图：Decode tile size 对算力与 HBM 带宽利用率的影响","textPreview":"图：Decode tile size 对算力与 HBM 带宽利用率的影响","textChars":36,"textLines":1,"bbox":[782.4,407.04,456,20]}
+{"kind":"textbox","id":"sh/mx4v6hoz","slide":1,"name":"TextBox 26","text":"TPOT 推算（权重流式加载 + KV 读取）","textPreview":"TPOT 推算（权重流式加载 + KV 读取）","textChars":23,"textLines":1,"bbox":[782.4,432,456,21.12]}
+{"kind":"shape","id":"sh/p4bu5s76","slide":1,"name":"Rectangle 27","bbox":[782.4,455.04,76.8,23.04]}
+{"kind":"textbox","id":"sh/432dwn6l","slide":1,"name":"TextBox 28","text":"batch","textPreview":"batch","textChars":5,"textLines":1,"bbox":[782.4,455.04,76.8,23.04]}
+{"kind":"shape","id":"sh/uxgjq907","slide":1,"name":"Rectangle 29","bbox":[859.2,455.04,124.8,23.04]}
+{"kind":"textbox","id":"sh/vyp0je1s","slide":1,"name":"TextBox 30","text":"seq=2K","textPreview":"seq=2K","textChars":6,"textLines":1,"bbox":[859.2,455.04,124.8,23.04]}
+{"kind":"shape","id":"sh/wzy1szid","slide":1,"name":"Rectangle 31","bbox":[984,455.04,124.8,23.04]}
+{"kind":"textbox","id":"sh/h072l4jy","slide":1,"name":"TextBox 32","text":"seq=32K","textPreview":"seq=32K","textChars":7,"textLines":1,"bbox":[984,455.04,124.8,23.04]}
+{"kind":"shape","id":"sh/i1gje90j","slide":1,"name":"Rectangle 33","bbox":[1108.8,455.04,129.6,23.04]}
+{"kind":"textbox","id":"sh/j2pkne14","slide":1,"name":"TextBox 34","text":"seq=1M","textPreview":"seq=1M","textChars":6,"textLines":1,"bbox":[1108.8,455.04,129.6,23.04]}
+{"kind":"shape","id":"sh/43y1gji9","slide":1,"name":"Rectangle 35","bbox":[782.4,478.08,76.8,19.2]}
+{"kind":"textbox","id":"sh/54r2poju","slide":1,"name":"TextBox 36","text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[782.4,478.08,76.8,19.2]}
+{"kind":"shape","id":"sh/y5wjip0z","slide":1,"name":"Rectangle 37","bbox":[859.2,478.08,124.8,19.2]}
+{"kind":"textbox","id":"sh/z650ba1k","slide":1,"name":"TextBox 38","text":"7.5ms","textPreview":"7.5ms","textChars":5,"textLines":1,"bbox":[859.2,478.08,124.8,19.2]}
+{"kind":"shape","id":"sh/z2xgf6to","slide":1,"name":"Rectangle 39","bbox":[984,478.08,124.8,19.2]}
+{"kind":"textbox","id":"sh/e1oz61c3","slide":1,"name":"TextBox 40","text":"8.4ms","textPreview":"8.4ms","textChars":5,"textLines":1,"bbox":[984,478.08,124.8,19.2]}
+{"kind":"shape","id":"sh/14fyhgbe","slide":1,"name":"Rectangle 41","bbox":[1108.8,478.08,129.6,19.2]}
+{"kind":"textbox","id":"sh/036h8but","slide":1,"name":"TextBox 42","text":"39.4ms","textPreview":"39.4ms","textChars":6,"textLines":1,"bbox":[1108.8,478.08,129.6,19.2]}
+{"kind":"shape","id":"sh/nqxgjqtk","slide":1,"name":"Rectangle 43","bbox":[782.4,497.28,76.8,19.2]}
+{"kind":"textbox","id":"sh/mpozalcz","slide":1,"name":"TextBox 44","text":"8","textPreview":"8","textChars":1,"textLines":1,"bbox":[782.4,497.28,76.8,19.2]}
+{"kind":"shape","id":"sh/9sfylgbq","slide":1,"name":"Rectangle 45","bbox":[859.2,497.28,124.8,19.2]}
+{"kind":"textbox","id":"sh/or6hcvu5","slide":1,"name":"TextBox 46","text":"7.9ms","textPreview":"7.9ms","textChars":5,"textLines":1,"bbox":[859.2,497.28,124.8,19.2]}
+{"kind":"shape","id":"sh/buh0nqtg","slide":1,"name":"Rectangle 47","bbox":[984,497.28,124.8,19.2]}
+{"kind":"textbox","id":"sh/at8zelcb","slide":1,"name":"TextBox 48","text":"15.8ms","textPreview":"15.8ms","textChars":6,"textLines":1,"bbox":[984,497.28,124.8,19.2]}
+{"kind":"shape","id":"sh/8zqx4vq9","slide":1,"name":"Rectangle 49","bbox":[1108.8,497.28,129.6,19.2]}
+{"kind":"textbox","id":"sh/t0jyd0ru","slide":1,"name":"TextBox 50","text":"⚠ 超 HBM","textPreview":"⚠ 超 HBM","textChars":7,"textLines":1,"bbox":[1108.8,497.28,129.6,19.2]}
+{"kind":"shape","id":"sh/6x8f2583","slide":1,"name":"Rectangle 51","bbox":[782.4,516.48,76.8,19.2]}
+{"kind":"textbox","id":"sh/7yhgbq9o","slide":1,"name":"TextBox 52","text":"32","textPreview":"32","textChars":2,"textLines":1,"bbox":[782.4,516.48,76.8,19.2]}
+{"kind":"shape","id":"sh/kvqx0vqd","slide":1,"name":"Rectangle 53","bbox":[859.2,516.48,124.8,19.2]}
+{"kind":"textbox","id":"sh/lwzy90ry","slide":1,"name":"TextBox 54","text":"9.5ms","textPreview":"9.5ms","textChars":5,"textLines":1,"bbox":[859.2,516.48,124.8,19.2]}
+{"kind":"shape","id":"sh/yt8fyl87","slide":1,"name":"Rectangle 55","bbox":[984,516.48,124.8,19.2]}
+{"kind":"textbox","id":"sh/juhg7q9s","slide":1,"name":"TextBox 56","text":"24.2ms","textPreview":"24.2ms","textChars":6,"textLines":1,"bbox":[984,516.48,124.8,19.2]}
+{"kind":"shape","id":"sh/wr6xwbq1","slide":1,"name":"Rectangle 57","bbox":[1108.8,516.48,129.6,19.2]}
+{"kind":"textbox","id":"sh/xsfy5grm","slide":1,"name":"TextBox 58","text":"⚠ 超 HBM","textPreview":"⚠ 超 HBM","textChars":7,"textLines":1,"bbox":[1108.8,516.48,129.6,19.2]}
+{"kind":"textbox","id":"sh/dc7md8fe","slide":1,"name":"TextBox 59","text":"权重固定开销 + KV 读取 = (batch×seq×80KB)/带宽","textPreview":"权重固定开销 + KV 读取 = (batch×seq×80KB)/带宽","textChars":36,"textLines":1,"bbox":[782.4,516.48,456,17.28]}
+{"kind":"textbox","id":"sh/cby5k3yt","slide":1,"name":"TextBox 60","text":"[12] POD-Attention, Kamath et al., ASPLOS 2025, arXiv:2410.18038","textPreview":"[12] POD-Attention, Kamath et al., ASPLOS 2025, arXiv:2410.18038","textChars":64,"textLines":1,"bbox":[43.2,693.12,1190.4,21.12]}
+{"kind":"image","id":"im/orq1cbah","slide":1,"name":"Picture 22","bbox":[790.08,129.3,440.64,133.08]}
+{"kind":"image","id":"im/pszi5gr2","slide":1,"name":"Picture 24","bbox":[922.38,322.56,176.04,91.2]}
+{"kind":"notes","id":"nt/y90nupkv","slide":1,"text":""}
+{"kind":"slide","id":"sl/hwbqtkby","slide":2,"title":"动态 MB/EB 切换：不再在聚合与分离间二选一，而是围绕 SLO 动态流动","textShapes":31}
+{"kind":"textbox","id":"sh/9072xkry","slide":2,"name":"TextBox 1","text":"动态 MB/EB 切换：不再在聚合与分离间二选一，而是围绕 SLO 动态流动","textPreview":"动态 MB/EB 切换：不再在聚合与分离间二选一，而是围绕 SLO 动态流动","textChars":38,"textLines":1,"bbox":[43.2,9.6,1190.4,40.32]}
+{"kind":"textbox","id":"sh/ozy1ofad","slide":2,"name":"TextBox 2","text":"arXiv:2508.01989 (TaiChi) | KV 无 SSD 后备时，MB 模式写入新 KV 会挤占 Decode 热 KV，引发驱逐与重算断流","textPreview":"arXiv:2508.01989 (TaiChi) | KV 无 SSD 后备时，MB 模式写入新 KV 会挤占 Decode 热 KV，引发驱逐与重算断流","textChars":78,"textLines":1,"bbox":[43.2,48,1190.4,24.96]}
+{"kind":"shape","id":"sh/b29kza94","slide":2,"name":"Rectangle 3","bbox":[43.2,74.88,1193.28,2.4]}
+{"kind":"shape","id":"sh/a10jqpsj","slide":2,"name":"Rectangle 4","bbox":[43.2,84.48,720,139.2]}
+{"kind":"shape","id":"sh/x4r21kru","slide":2,"name":"Rectangle 5","bbox":[43.2,84.48,720,28.8]}
+{"kind":"textbox","id":"sh/w3i1sfa9","slide":2,"name":"TextBox 6","text":"痛点：KV 无 SSD 后备时，MB 模式的 Prefill 会直接驱逐 Decode 热 KV","textPreview":"痛点：KV 无 SSD 后备时，MB 模式的 Prefill 会直接驱逐 Decode 热 KV","textChars":48,"textLines":1,"bbox":[52.8,84.48,706.56,28.8]}
+{"kind":"textbox","id":"sh/r65knqtk","slide":2,"name":"TextBox 7","text":"▸ HBM 争抢：KV 占用 HBM 的大部分空间。MB 模式下，prefill 写入新 KV 会挤占 decode 的既有空间，导致热 KV 被驱逐并触发重算断流。\n▸ 1M/10M 压力：1M 上下文 KV 已超过 HBM 容量，10M 则远超容量；MB 模式持续写入新 KV，会进一步放大驱逐并破坏 TPOT 稳定性。\n▸ 线性规律：TPOT 与干扰强度（prefill_tokens/output_tokens）近似呈线性关系；干扰越强，TPOT 越高，因此需要动态控制干扰。","textPreview":"▸ HBM 争抢：KV 占用 HBM 的大部分空间。MB 模式下，prefill 写入新 KV 会挤占 decode 的既有空间，导致热 KV 被驱逐并触发重算断流。 | ▸ 1M/10M 压力：1M 上下文 KV 已超过 HBM 容量，10M 则远超容量；MB 模式持续写...","textChars":242,"textLines":3,"bbox":[54.72,119.04,696.96,106.65]}
+{"kind":"shape","id":"sh/q5wjelsz","slide":2,"name":"Rectangle 8","bbox":[43.2,233.28,720,211.2]}
+{"kind":"shape","id":"sh/ove9o7yd","slide":2,"name":"Rectangle 9","bbox":[43.2,233.28,720,28.8]}
+{"kind":"textbox","id":"sh/9wnqhczy","slide":2,"name":"TextBox 10","text":"实现原理：差异化实例、Latency Shifting 与 Flowing Decode","textPreview":"实现原理：差异化实例、Latency Shifting 与 Flowing Decode","textChars":44,"textLines":1,"bbox":[52.8,233.28,706.56,28.8]}
+{"kind":"textbox","id":"sh/mtwrmxg7","slide":2,"name":"TextBox 11","text":"▸ 差异化实例：以 P-heavy（prefill 快、decode 干扰高）和 D-heavy（decode 干扰低、prefill 慢）承载请求，并通过实例配比与 chunk size 动态调节（右图 11）。\n▸ Latency Shifting：按请求重分配资源，将 NPU 资源从已满足 SLO 的请求转向违约风险更高的请求，而非全局切换模式。\n▸ Flowing Decode：decode 在 P-heavy 与 D-heavy 间流动；TPOT 接近 50 ms SLO 时回到 D-heavy 隔离，安全时流向 P-heavy 提速（右图 12）。\n▸ Length-aware Prefill：短 prefill 路由到 D-heavy 以降低 TTFT，长 prefill 保留在 P-heavy 以维持效率。\n▸ EB 保护：EB 模式让 decode 独占执行，KV 不再增长；当 KV 接近 HBM 上限时切换至 EB，保护热 KV。","textPreview":"▸ 差异化实例：以 P-heavy（prefill 快、decode 干扰高）和 D-heavy（decode 干扰低、prefill 慢）承载请求，并通过实例配比与 chunk size 动态调节（右图 11）。 | ▸ Latency Shifting：按请求重分配资源...","textChars":431,"textLines":5,"bbox":[54.72,267.84,696.96,168]}
+{"kind":"shape","id":"sh/nu58f2hs","slide":2,"name":"Rectangle 12","bbox":[43.2,454.08,720,174.72]}
+{"kind":"shape","id":"sh/wjy9sry9","slide":2,"name":"Rectangle 13","bbox":[43.2,454.08,720,28.8]}
+{"kind":"textbox","id":"sh/xk7qlczu","slide":2,"name":"TextBox 14","text":"目标收益","textPreview":"目标收益","textChars":4,"textLines":1,"bbox":[52.8,454.08,706.56,28.8]}
+{"kind":"textbox","id":"sh/ahwrqhgj","slide":2,"name":"TextBox 15","text":"▸ 单卡落地：单卡可退化为时间片切换——decode 时段独占既有 KV 空间，prefill 时段单独写入新 KV；多卡则由 P-heavy 与 D-heavy 分工，并通过 HCCS 传输 KV。\n▸ 保护热 KV：大 Batch 且 KV 接近 HBM 上限时，EB 可避免多路 prefill 写入挤出 decode 热 KV，从而减少驱逐与重算。\n▸ 1M/10M 价值：当上下文超过 HBM 容量，MB/EB 切换的核心，是在 prefill（生成新 KV）与 decode（读取既有 KV）之间动态分配 HBM 配额并控制干扰强度。","textPreview":"▸ 单卡落地：单卡可退化为时间片切换——decode 时段独占既有 KV 空间，prefill 时段单独写入新 KV；多卡则由 P-heavy 与 D-heavy 分工，并通过 HCCS 传输 KV。 | ▸ 保护热 KV：大 Batch 且 KV 接近 HBM 上限时，E...","textChars":273,"textLines":3,"bbox":[54.72,488.64,696.96,130.56]}
+{"kind":"shape","id":"sh/bip8jmho","slide":2,"name":"Rectangle 16","bbox":[43.2,672,720,23.04]}
+{"kind":"textbox","id":"sh/cnupgny5","slide":2,"name":"TextBox 17","text":"引用：[8] TaiChi (arXiv:2508.01989)  ·  [9] Threshold-EB（待核验）  ·  [4] DistServe","textPreview":"引用：[8] TaiChi (arXiv:2508.01989)  ·  [9] Threshold-EB（待核验）  ·  [4] DistServe","textChars":76,"textLines":1,"bbox":[50.88,672,706.56,23.04]}
+{"kind":"shape","id":"sh/do3q9szq","slide":2,"name":"Rectangle 18","bbox":[782.4,84.48,456,336]}
+{"kind":"textbox","id":"sh/s72xofmh","slide":2,"name":"TextBox 20","text":"图 11：TaiChi 系统架构——P-heavy/D-heavy 差异化实例","textPreview":"图 11：TaiChi 系统架构——P-heavy/D-heavy 差异化实例","textChars":39,"textLines":1,"bbox":[782.4,240,456,20]}
+{"kind":"textbox","id":"sh/65kfmpor","slide":2,"name":"TextBox 22","text":"图 12：Flowing Decode——Decode 请求在实例间流动","textPreview":"图 12：Flowing Decode——Decode 请求在实例间流动","textChars":36,"textLines":1,"bbox":[782.4,407.04,456,20]}
+{"kind":"textbox","id":"sh/hcvy14ne","slide":2,"name":"TextBox 23","text":"HBM 可容纳 KV 的序列长度上限","textPreview":"HBM 可容纳 KV 的序列长度上限","textChars":18,"textLines":1,"bbox":[782.4,432,456,21.6]}
+{"kind":"shape","id":"sh/gbmxszmt","slide":2,"name":"Rectangle 24","bbox":[782.4,455.04,76.8,23.04]}
+{"kind":"textbox","id":"sh/fadgzu58","slide":2,"name":"TextBox 25","text":"batch","textPreview":"batch","textChars":5,"textLines":1,"bbox":[782.4,455.04,76.8,23.04]}
+{"kind":"shape","id":"sh/u94fqp4n","slide":2,"name":"Rectangle 26","bbox":[859.2,455.04,148.8,23.04]}
+{"kind":"textbox","id":"sh/p0vy54na","slide":2,"name":"TextBox 27","text":"KV 满HBM时 seq","textPreview":"KV 满HBM时 seq","textChars":12,"textLines":1,"bbox":[859.2,455.04,148.8,23.04]}
+{"kind":"shape","id":"sh/4zmxwzmp","slide":2,"name":"Rectangle 28","bbox":[1008,455.04,115.2,23.04]}
+{"kind":"textbox","id":"sh/mlgvq147","slide":2,"name":"TextBox 29","text":"1M KV","textPreview":"1M KV","textChars":5,"textLines":1,"bbox":[1008,455.04,115.2,23.04]}
+{"kind":"shape","id":"sh/nmpcj6ls","slide":2,"name":"Rectangle 30","bbox":[1123.2,455.04,115.2,23.04]}
+{"kind":"textbox","id":"sh/onydsbmd","slide":2,"name":"TextBox 31","text":"10M KV","textPreview":"10M KV","textChars":6,"textLines":1,"bbox":[1123.2,455.04,115.2,23.04]}
+{"kind":"shape","id":"sh/9o7ulg3y","slide":2,"name":"Rectangle 32","bbox":[782.4,478.08,76.8,19.2]}
+{"kind":"textbox","id":"sh/a9gvulkj","slide":2,"name":"TextBox 33","text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[782.4,478.08,76.8,19.2]}
+{"kind":"shape","id":"sh/ba9cn6l4","slide":2,"name":"Rectangle 34","bbox":[859.2,478.08,148.8,19.2]}
+{"kind":"textbox","id":"sh/wbidwb29","slide":2,"name":"TextBox 35","text":"687K","textPreview":"687K","textChars":4,"textLines":1,"bbox":[859.2,478.08,148.8,19.2]}
+{"kind":"shape","id":"sh/xcrupg3u","slide":2,"name":"Rectangle 36","bbox":[1008,478.08,115.2,19.2]}
+{"kind":"textbox","id":"sh/id0vylkf","slide":2,"name":"TextBox 37","text":"80GB ⚠","textPreview":"80GB ⚠","textChars":6,"textLines":1,"bbox":[1008,478.08,115.2,19.2]}
+{"kind":"shape","id":"sh/je9crql0","slide":2,"name":"Rectangle 38","bbox":[1123.2,478.08,115.2,19.2]}
+{"kind":"textbox","id":"sh/ru5cbqd4","slide":2,"name":"TextBox 39","text":"800GB ⚠","textPreview":"800GB ⚠","textChars":7,"textLines":1,"bbox":[1123.2,478.08,115.2,19.2]}
+{"kind":"shape","id":"sh/69wbilcj","slide":2,"name":"Rectangle 40","bbox":[782.4,497.28,76.8,19.2]}
+{"kind":"textbox","id":"sh/tw7ud0va","slide":2,"name":"TextBox 41","text":"8","textPreview":"8","textChars":1,"textLines":1,"bbox":[782.4,497.28,76.8,19.2]}
+{"kind":"shape","id":"sh/svedkvup","slide":2,"name":"Rectangle 42","bbox":[859.2,497.28,148.8,19.2]}
+{"kind":"textbox","id":"sh/fypcfqdg","slide":2,"name":"TextBox 43","text":"86K","textPreview":"86K","textChars":3,"textLines":1,"bbox":[859.2,497.28,148.8,19.2]}
+{"kind":"shape","id":"sh/exgvmlcv","slide":2,"name":"Rectangle 44","bbox":[1008,497.28,115.2,19.2]}
+{"kind":"textbox","id":"sh/107uh0v6","slide":2,"name":"TextBox 45","text":"80GB ⚠","textPreview":"80GB ⚠","textChars":6,"textLines":1,"bbox":[1008,497.28,115.2,19.2]}
+{"kind":"shape","id":"sh/gzydovul","slide":2,"name":"Rectangle 46","bbox":[1123.2,497.28,115.2,19.2]}
+{"kind":"textbox","id":"sh/v2lc36dw","slide":2,"name":"TextBox 47","text":"800GB ⚠","textPreview":"800GB ⚠","textChars":7,"textLines":1,"bbox":[1123.2,497.28,115.2,19.2]}
+{"kind":"shape","id":"sh/a1cba1wb","slide":2,"name":"Rectangle 48","bbox":[782.4,516.48,76.8,19.2]}
+{"kind":"textbox","id":"sh/0vq1o36x","slide":2,"name":"TextBox 49","text":"32","textPreview":"32","textChars":2,"textLines":1,"bbox":[782.4,516.48,76.8,19.2]}
+{"kind":"shape","id":"sh/1wzix87i","slide":2,"name":"Rectangle 50","bbox":[859.2,516.48,148.8,19.2]}
+{"kind":"textbox","id":"sh/et8zmto7","slide":2,"name":"TextBox 51","text":"21K","textPreview":"21K","textChars":3,"textLines":1,"bbox":[859.2,516.48,148.8,19.2]}
+{"kind":"shape","id":"sh/zuh0vypc","slide":2,"name":"Rectangle 52","bbox":[1008,516.48,115.2,19.2]}
+{"kind":"textbox","id":"sh/c76hk361","slide":2,"name":"TextBox 53","text":"2.56TB ⚠","textPreview":"2.56TB ⚠","textChars":8,"textLines":1,"bbox":[1008,516.48,115.2,19.2]}
+{"kind":"shape","id":"sh/d8zit87m","slide":2,"name":"Rectangle 54","bbox":[1123.2,516.48,115.2,19.2]}
+{"kind":"textbox","id":"sh/q5ozitov","slide":2,"name":"TextBox 55","text":"25.6TB ⚠","textPreview":"25.6TB ⚠","textChars":8,"textLines":1,"bbox":[1123.2,516.48,115.2,19.2]}
+{"kind":"textbox","id":"sh/r6x0rypg","slide":2,"name":"TextBox 56","text":"KV = batch × seq × 80KB；⚠ 表示超出 HBM 需驱逐重算","textPreview":"KV = batch × seq × 80KB；⚠ 表示超出 HBM 需驱逐重算","textChars":40,"textLines":1,"bbox":[782.4,516.48,456,17.28]}
+{"kind":"shape","id":"sh/w3a1wn65","slide":2,"name":"Rectangle 57","bbox":[782.4,553.92,456,76.8]}
+{"kind":"shape","id":"sh/xoji5s7q","slide":2,"name":"Rectangle 58","bbox":[782.4,553.92,4.8,76.8]}
+{"kind":"textbox","id":"sh/5kfipszu","slide":2,"name":"TextBox 59","text":"判断  KV 无 SSD 后备时，MB/EB 切换的本质是动态分配 HBM 配额；EB 通过保护 decode 热 KV，降低 prefill 干扰。","textPreview":"判断  KV 无 SSD 后备时，MB/EB 切换的本质是动态分配 HBM 配额；EB 通过保护 decode 热 KV，降低 prefill 干扰。","textChars":75,"textLines":1,"bbox":[793.92,553.92,438.72,76.8]}
+{"kind":"textbox","id":"sh/kj6hgny9","slide":2,"name":"TextBox 60","text":"[8] TaiChi, Wang et al., arXiv:2508.01989  |  [9] Threshold-EB, 待核验  |  [4] DistServe, OSDI 2024","textPreview":"[8] TaiChi, Wang et al., arXiv:2508.01989  |  [9] Threshold-EB, 待核验  |  [4] DistServe, OSDI 2024","textChars":96,"textLines":1,"bbox":[43.2,693.12,1190.4,21.12]}
+{"kind":"image","id":"im/ozyh83e1","slide":2,"name":"Picture 19","bbox":[885.91,90.24,248.97,153.6]}
+{"kind":"image","id":"im/p07i18fm","slide":2,"name":"Picture 21","bbox":[900.65,264.96,219.49,148.8]}
+{"kind":"notes","id":"nt/hwbqtkby","slide":2,"text":""}
+{"kind":"slide","id":"sl/ofy9wn61","slide":3,"title":"动态 Chunk 调度：从静态 Token Budget 转向跨轮联合决策，并兼顾公平性","textShapes":14}
+{"kind":"textbox","id":"sh/cza94vmx","slide":3,"name":"TextBox 1","text":"动态 Chunk 调度：从静态 Token Budget 转向跨轮联合决策，并兼顾公平性","textPreview":"动态 Chunk 调度：从静态 Token Budget 转向跨轮联合决策，并兼顾公平性","textChars":44,"textLines":1,"bbox":[43.2,9.6,1190.4,40.32]}
+{"kind":"textbox","id":"sh/d0jax03i","slide":3,"name":"TextBox 2","text":"arXiv:2606.05933 (SlidingServe) · arXiv:2606.09061 (FairChunk) | 主动控制 KV 增速，延缓 HBM 溢出","textPreview":"arXiv:2606.05933 (SlidingServe) · arXiv:2606.09061 (FairChunk) | 主动控制 KV 增速，延缓 HBM 溢出","textChars":85,"textLines":1,"bbox":[43.2,48,1190.4,24.96]}
+{"kind":"shape","id":"sh/298ryl4v","slide":3,"name":"Rectangle 3","bbox":[43.2,74.88,1193.28,2.4]}
+{"kind":"shape","id":"sh/3ah8rqlg","slide":3,"name":"Rectangle 4","bbox":[43.2,84.48,353.28,398.4]}
+{"kind":"shape","id":"sh/obq90bml","slide":3,"name":"Rectangle 5","bbox":[43.2,84.48,353.28,28.8]}
+{"kind":"textbox","id":"sh/pcjqtg36","slide":3,"name":"TextBox 6","text":"SlidingServe：滑窗感知的动态 Chunking","textPreview":"SlidingServe：滑窗感知的动态 Chunking","textChars":29,"textLines":1,"bbox":[52.8,84.48,339.84,28.8]}
+{"kind":"textbox","id":"sh/m5cra54z","slide":3,"name":"TextBox 7","text":"▸ 痛点：静态 token budget 无法预判 KV 增长；KV 突然占满 HBM 时，会触发大规模驱逐与重算，造成服务断流。\n▸ 延迟预测：轻量预测器估算每轮 Batch 执行时间，并结合 HBM 剩余空间提前识别压力（右图 3）。\n▸ 滑窗决策：联合当前轮与下一轮信息动态调整 chunk；当前轮 KV 增量较大时，下轮主动缩小 chunk，抑制 KV 增速。\n▸ 动态规划：在 SLO 约束下，用 DP 选择最优请求组合构成 Batch，降低 SLO 违约率。\n▸ 1M 场景：KV 已超过 HBM；接近容量上限时缩小 chunk，可减少每轮 KV 增量，为驱逐策略争取决策时间。\n▸ 10M 场景：KV 远超 HBM，主要依赖驱逐与重算；动态 Chunk 可控制单轮驱逐量，避免突发重算打断 decode。\n▸ 边端适配：NPU HBM 容量固定；滑窗预测可适应突发请求，小容量 HBM 下动态缩小 chunk 还能减少 preemption。","textPreview":"▸ 痛点：静态 token budget 无法预判 KV 增长；KV 突然占满 HBM 时，会触发大规模驱逐与重算，造成服务断流。 | ▸ 延迟预测：轻量预测器估算每轮 Batch 执行时间，并结合 HBM 剩余空间提前识别压力（右图 3）。 | ▸ 滑窗决策：联合当前轮与...","textChars":428,"textLines":7,"bbox":[52.8,119.04,334.08,355.2]}
+{"kind":"shape","id":"sh/n6ls3alk","slide":3,"name":"Rectangle 8","bbox":[406.08,84.48,353.28,398.4]}
+{"kind":"shape","id":"sh/n2l4fq98","slide":3,"name":"Rectangle 9","bbox":[406.08,84.48,353.28,28.8]}
+{"kind":"textbox","id":"sh/m1c3mlsn","slide":3,"name":"TextBox 10","text":"FairChunk：兼顾公平性与尾延迟","textPreview":"FairChunk：兼顾公平性与尾延迟","textChars":19,"textLines":1,"bbox":[415.68,84.48,339.84,28.8]}
+{"kind":"textbox","id":"sh/943mhgre","slide":3,"name":"TextBox 11","text":"▸ 痛点：FCFS 下，长 prompt 会持续阻塞短请求，造成排队饥饿与 P99 尾延迟抖动；HBM 满载时，prefill 新 KV 还会驱逐 decode 热 KV。\n▸ Aging 优先级：等待越久、剩余工作量越少，优先级越高，从而动态避免饥饿（右图 1，APC 流程）。\n▸ 时间约束：以目标完成时间替代固定 max_num_batched_tokens，围绕目标 SLO 动态调节 prefill 粒度。\n▸ 并发控制：限制并发 prefill 数量，压低 KV 写入峰值，避免突发增长冲满 HBM。\n▸ Batch=32 场景：多路请求同时 prefill 会形成极高的 KV 写入峰值；限制并发数可控制总增量，避免同时驱逐多个请求的 KV。\n▸ 边端适配：Aging 与并发控制可减少边端 preemption，降低重算开销。","textPreview":"▸ 痛点：FCFS 下，长 prompt 会持续阻塞短请求，造成排队饥饿与 P99 尾延迟抖动；HBM 满载时，prefill 新 KV 还会驱逐 decode 热 KV。 | ▸ Aging 优先级：等待越久、剩余工作量越少，优先级越高，从而动态避免饥饿（右图 1，APC...","textChars":371,"textLines":6,"bbox":[415.68,119.04,334.08,355.2]}
+{"kind":"shape","id":"sh/83ulovat","slide":3,"name":"Rectangle 12","bbox":[43.2,494.4,720,174.72]}
+{"kind":"shape","id":"sh/v6l4jq94","slide":3,"name":"Rectangle 13","bbox":[43.2,494.4,720,28.8]}
+{"kind":"textbox","id":"sh/a5c3ql8z","slide":3,"name":"TextBox 14","text":"目标收益","textPreview":"目标收益","textChars":4,"textLines":1,"bbox":[52.8,494.4,706.56,28.8]}
+{"kind":"textbox","id":"sh/x8nml0ra","slide":3,"name":"TextBox 15","text":"▸ 延缓溢出：通过预测与动态缩小 chunk 控制 KV 增速，推迟触及 HBM 上限，为大 Batch、长上下文争取更长的稳态运行时间。\n▸ 平滑驱逐：当 1M/10M 场景下溢出不可避免时，控制每轮驱逐量，避免突发大规模重算打断 decode 流水线，改善 P99 尾延迟。\n▸ 易于落地：兼容现有 chunked prefill 框架，只需替换调度策略模块，无需改动边端 NPU 硬件。","textPreview":"▸ 延缓溢出：通过预测与动态缩小 chunk 控制 KV 增速，推迟触及 HBM 上限，为大 Batch、长上下文争取更长的稳态运行时间。 | ▸ 平滑驱逐：当 1M/10M 场景下溢出不可避免时，控制每轮驱逐量，避免突发大规模重算打断 decode 流水线，改善 P99 ...","textChars":196,"textLines":3,"bbox":[54.72,528.96,696.96,130.56]}
+{"kind":"shape","id":"sh/w7ulsvqp","slide":3,"name":"Rectangle 16","bbox":[43.2,672,720,23.04]}
+{"kind":"textbox","id":"sh/ja54na9g","slide":3,"name":"TextBox 17","text":"引用：[S] SlidingServe (arXiv:2606.05933)  ·  [F] FairChunk (arXiv:2606.09061)","textPreview":"引用：[S] SlidingServe (arXiv:2606.05933)  ·  [F] FairChunk (arXiv:2606.09061)","textChars":75,"textLines":1,"bbox":[50.88,672,706.56,23.04]}
+{"kind":"shape","id":"sh/i9w3u58v","slide":3,"name":"Rectangle 18","bbox":[782.4,84.48,456,398.4]}
+{"kind":"textbox","id":"sh/f29gbyx0","slide":3,"name":"TextBox 20","text":"图 3：SlidingServe 架构——队列与滑窗调度器","textPreview":"图 3：SlidingServe 架构——队列与滑窗调度器","textChars":29,"textLines":1,"bbox":[782.4,268.8,456,20]}
+{"kind":"textbox","id":"sh/14ryd8fq","slide":3,"name":"TextBox 22","text":"图 1：不同调度策略的时间线对比","textPreview":"图 1：不同调度策略的时间线对比","textChars":16,"textLines":1,"bbox":[782.4,380.16,456,20]}
+{"kind":"textbox","id":"sh/re9g7yxo","slide":3,"name":"TextBox 24","text":"图 1：FairChunk APC 机制流程","textPreview":"图 1：FairChunk APC 机制流程","textChars":22,"textLines":1,"bbox":[782.4,470.4,456,20]}
+{"kind":"shape","id":"sh/sfix03y9","slide":3,"name":"Rectangle 25","bbox":[782.4,494.4,456,76.8]}
+{"kind":"shape","id":"sh/tgry9ofu","slide":3,"name":"Rectangle 26","bbox":[782.4,494.4,4.8,76.8]}
+{"kind":"textbox","id":"sh/a9kfadwn","slide":3,"name":"TextBox 27","text":"判断  动态 Chunk 调度可主动控制 KV 增速；KV 无 SSD 后备时，控制增速就是控制驱逐，最终改善 TPOT 稳定性。","textPreview":"判断  动态 Chunk 调度可主动控制 KV 增速；KV 无 SSD 后备时，控制增速就是控制驱逐，最终改善 TPOT 稳定性。","textChars":65,"textLines":1,"bbox":[793.92,494.4,438.72,76.8]}
+{"kind":"textbox","id":"sh/batgjixs","slide":3,"name":"TextBox 28","text":"SlidingServe, arXiv:2606.05933  |  FairChunk, arXiv:2606.09061","textPreview":"SlidingServe, arXiv:2606.05933  |  FairChunk, arXiv:2606.09061","textChars":62,"textLines":1,"bbox":[43.2,693.12,1190.4,21.12]}
+{"kind":"image","id":"im/ihgryp0r","slide":3,"name":"Picture 19","bbox":[790.08,127.95,440.64,106.98]}
+{"kind":"image","id":"im/3ipsru1c","slide":3,"name":"Picture 21","bbox":[805.2,293.76,410.4,91.2]}
+{"kind":"image","id":"im/4jyt0zix","slide":3,"name":"Picture 23","bbox":[911.93,401.28,196.94,74.88]}
+{"kind":"notes","id":"nt/ofy9wn61","slide":3,"text":""}
+{"kind":"slide","id":"sl/jyx0ra1s","slide":4,"title":"Prefix Cache + 保留/重算：HBM 容纳不了的 KV 由按需重算兜底","textShapes":30}
+{"kind":"textbox","id":"sh/1cj2d8b6","slide":4,"name":"TextBox 1","text":"Prefix Cache + 保留/重算：HBM 容纳不了的 KV 由按需重算兜底","textPreview":"Prefix Cache + 保留/重算：HBM 容纳不了的 KV 由按需重算兜底","textChars":41,"textLines":1,"bbox":[43.2,9.6,1190.4,40.32]}
+{"kind":"textbox","id":"sh/0ba143al","slide":4,"name":"TextBox 2","text":"ACL 2025 · arXiv:2411.17089 (KVPR) | KV 无 SSD 后备时，HBM 溢出意味着驱逐与按需重算，保留策略决定 TPOT 稳定性","textPreview":"ACL 2025 · arXiv:2411.17089 (KVPR) | KV 无 SSD 后备时，HBM 溢出意味着驱逐与按需重算，保留策略决定 TPOT 稳定性","textChars":82,"textLines":1,"bbox":[43.2,48,1190.4,24.96]}
+{"kind":"shape","id":"sh/rm1k7yt4","slide":4,"name":"Rectangle 3","bbox":[43.2,74.88,1193.28,2.4]}
+{"kind":"shape","id":"sh/ql8jytsj","slide":4,"name":"Rectangle 4","bbox":[43.2,84.48,720,139.2]}
+{"kind":"shape","id":"sh/doj29oba","slide":4,"name":"Rectangle 5","bbox":[43.2,84.48,720,28.8]}
+{"kind":"textbox","id":"sh/sna103ap","slide":4,"name":"TextBox 6","text":"痛点：1M/10M 上下文的 KV 远超 64 GB HBM，且无 SSD 后备","textPreview":"痛点：1M/10M 上下文的 KV 远超 64 GB HBM，且无 SSD 后备","textChars":40,"textLines":1,"bbox":[52.8,84.48,706.56,28.8]}
+{"kind":"textbox","id":"sh/3ihk3et8","slide":4,"name":"TextBox 7","text":"▸ 容量缺口：1M 上下文 KV 已超过 HBM 可用容量，10M 则远超容量；没有 SSD 后备时，溢出的 KV 只能驱逐。\n▸ 驱逐代价：被驱逐的 KV 若在后续 decode 中再次访问，就需通过 mini-prefill 重算；这会打断 decode 流水线并推高 TPOT，随机驱逐甚至可能几乎每步触发重算。\n▸ 核心问题：驱逐哪些 KV、保留哪些 KV、如何降低重算代价？保留策略直接决定重算频率，进而决定 TPOT 能否守住目标。","textPreview":"▸ 容量缺口：1M 上下文 KV 已超过 HBM 可用容量，10M 则远超容量；没有 SSD 后备时，溢出的 KV 只能驱逐。 | ▸ 驱逐代价：被驱逐的 KV 若在后续 decode 中再次访问，就需通过 mini-prefill 重算；这会打断 decode 流水线并推...","textChars":222,"textLines":3,"bbox":[54.72,119.04,696.96,96]}
+{"kind":"shape","id":"sh/ih8ju9sn","slide":4,"name":"Rectangle 8","bbox":[43.2,233.28,720,235.2]}
+{"kind":"shape","id":"sh/kbm987y5","slide":4,"name":"Rectangle 9","bbox":[43.2,233.28,720,28.8]}
+{"kind":"textbox","id":"sh/5cva1cfq","slide":4,"name":"TextBox 10","text":"实现原理：三层保留策略、按需重算与流水线化","textPreview":"实现原理：三层保留策略、按需重算与流水线化","textChars":21,"textLines":1,"bbox":[52.8,233.28,706.56,28.8]}
+{"kind":"textbox","id":"sh/i94r6xgz","slide":4,"name":"TextBox 11","text":"▸ Prefix Cache：优先保留公共前缀 KV（system prompt、few-shot、多轮对话历史）；其复用范围广，驱逐后的重算代价最高。\n▸ Heavy-hitter：优先保留 attention 权重高的 token KV；这类 KV 后续被访问的概率高，驱逐后更可能触发重算。\n▸ Recent：优先保留最近生成的 token KV，满足 decode 下一轮的高概率访问。\n▸ 冷 KV 驱逐：优先驱逐 attention 权重低、非公共前缀且非近期生成的 token KV，需要时再重算。\n▸ 重算流水线：预测下一 token 可能访问的已驱逐 KV，提前 2–3 个 token 触发 mini-prefill，并与当前 decode 重叠（右图 2）。\n▸ KVPR 迁移：原方案面向 SSD offload；其 overlap 思路可迁移到重算场景——NPU 执行当前层 decode 的同时，以空闲算力重算已驱逐 KV。","textPreview":"▸ Prefix Cache：优先保留公共前缀 KV（system prompt、few-shot、多轮对话历史）；其复用范围广，驱逐后的重算代价最高。 | ▸ Heavy-hitter：优先保留 attention 权重高的 token KV；这类 KV 后续被访问的概率...","textChars":426,"textLines":6,"bbox":[54.72,267.84,696.96,192]}
+{"kind":"shape","id":"sh/jadsz2xk","slide":4,"name":"Rectangle 12","bbox":[43.2,478.08,720,174.72]}
+{"kind":"shape","id":"sh/w72947yt","slide":4,"name":"Rectangle 13","bbox":[43.2,478.08,720,28.8]}
+{"kind":"textbox","id":"sh/x8vaxsfe","slide":4,"name":"TextBox 14","text":"目标收益","textPreview":"目标收益","textChars":4,"textLines":1,"bbox":[52.8,478.08,706.56,28.8]}
+{"kind":"textbox","id":"sh/a5kr2xg3","slide":4,"name":"TextBox 15","text":"▸ 1M 场景：优先保留 Prefix、Heavy-hitter 与 Recent 等高价值 KV，其余空间用于近期 decode KV；通过提高命中率，减少按需重算。\n▸ 10M 场景：KV 远超 HBM，保留策略只能覆盖很小比例，重算几乎不可避免；将重算流水线化，是维持 TPOT 稳定的关键。\n▸ 总体目标：在 HBM 约束下最大化有效 KV 命中率，并降低重算频率与断流时间；TPOT 稳定性取决于保留策略质量。","textPreview":"▸ 1M 场景：优先保留 Prefix、Heavy-hitter 与 Recent 等高价值 KV，其余空间用于近期 decode KV；通过提高命中率，减少按需重算。 | ▸ 10M 场景：KV 远超 HBM，保留策略只能覆盖很小比例，重算几乎不可避免；将重算流水线化，是...","textChars":210,"textLines":3,"bbox":[54.72,512.64,696.96,130.56]}
+{"kind":"shape","id":"sh/v6tsv2xo","slide":4,"name":"Rectangle 16","bbox":[43.2,672,720,23.04]}
+{"kind":"textbox","id":"sh/g36tgryd","slide":4,"name":"TextBox 17","text":"引用：[KV] KVPR (ACL'25)  ·  [2] vLLM/PagedAttention  ·  [PC] Prefix Cache","textPreview":"引用：[KV] KVPR (ACL'25)  ·  [2] vLLM/PagedAttention  ·  [PC] Prefix Cache","textChars":71,"textLines":1,"bbox":[50.88,672,706.56,23.04]}
+{"kind":"shape","id":"sh/h4fa9wfy","slide":4,"name":"Rectangle 18","bbox":[782.4,84.48,456,336]}
+{"kind":"textbox","id":"sh/oz29krqh","slide":4,"name":"TextBox 20","text":"图 2：KVPR 设计概览——Profiler、Scheduler 与 Runtime overlap","textPreview":"图 2：KVPR 设计概览——Profiler、Scheduler 与 Runtime overlap","textChars":51,"textLines":1,"bbox":[782.4,259.2,456,20]}
+{"kind":"textbox","id":"sh/2xkrih8b","slide":4,"name":"TextBox 22","text":"图 1：KV Cache 传输与计算的时间分解","textPreview":"图 1：KV Cache 传输与计算的时间分解","textChars":23,"textLines":1,"bbox":[782.4,407.04,456,20]}
+{"kind":"textbox","id":"sh/1wbapc7q","slide":4,"name":"TextBox 23","text":"KV 溢出推算（HBM 可用空间受限）","textPreview":"KV 溢出推算（HBM 可用空间受限）","textChars":19,"textLines":1,"bbox":[782.4,432,456,21.6]}
+{"kind":"shape","id":"sh/gv29g7q5","slide":4,"name":"Rectangle 24","bbox":[782.4,455.04,110.4,23.04]}
+{"kind":"textbox","id":"sh/fu9sn2p0","slide":4,"name":"TextBox 25","text":"场景","textPreview":"场景","textChars":2,"textLines":1,"bbox":[782.4,455.04,110.4,23.04]}
+{"kind":"shape","id":"sh/et0reh8f","slide":4,"name":"Rectangle 26","bbox":[892.8,455.04,115.2,23.04]}
+{"kind":"textbox","id":"sh/tsrqlc7u","slide":4,"name":"TextBox 27","text":"KV 总量","textPreview":"KV 总量","textChars":5,"textLines":1,"bbox":[892.8,455.04,115.2,23.04]}
+{"kind":"shape","id":"sh/sri9s7q9","slide":4,"name":"Rectangle 28","bbox":[1008,455.04,115.2,23.04]}
+{"kind":"textbox","id":"sh/ilwf69kv","slide":4,"name":"TextBox 29","text":"HBM 缺口","textPreview":"HBM 缺口","textChars":6,"textLines":1,"bbox":[1008,455.04,115.2,23.04]}
+{"kind":"shape","id":"sh/jm5gze1g","slide":4,"name":"Rectangle 30","bbox":[1123.2,455.04,115.2,23.04]}
+{"kind":"textbox","id":"sh/knex8j21","slide":4,"name":"TextBox 31","text":"策略","textPreview":"策略","textChars":2,"textLines":1,"bbox":[1123.2,455.04,115.2,23.04]}
+{"kind":"shape","id":"sh/5ony1oj6","slide":4,"name":"Rectangle 32","bbox":[782.4,478.08,110.4,19.2]}
+{"kind":"textbox","id":"sh/axcf29kj","slide":4,"name":"TextBox 33","text":"b=1, 1M","textPreview":"b=1, 1M","textChars":7,"textLines":1,"bbox":[782.4,478.08,110.4,19.2]}
+{"kind":"shape","id":"sh/vy5gbe14","slide":4,"name":"Rectangle 34","bbox":[892.8,478.08,115.2,19.2]}
+{"kind":"textbox","id":"sh/wzex4z2p","slide":4,"name":"TextBox 35","text":"80GB","textPreview":"80GB","textChars":4,"textLines":1,"bbox":[892.8,478.08,115.2,19.2]}
+{"kind":"shape","id":"sh/xknyx4ja","slide":4,"name":"Rectangle 36","bbox":[1008,478.08,115.2,19.2]}
+{"kind":"textbox","id":"sh/mtcfypkn","slide":4,"name":"TextBox 37","text":"超出 HBM","textPreview":"超出 HBM","textChars":6,"textLines":1,"bbox":[1008,478.08,115.2,19.2]}
+{"kind":"shape","id":"sh/nulw7u18","slide":4,"name":"Rectangle 38","bbox":[1123.2,478.08,115.2,19.2]}
+{"kind":"textbox","id":"sh/fm5c3q54","slide":4,"name":"TextBox 39","text":"保留+重算","textPreview":"保留+重算","textChars":5,"textLines":1,"bbox":[1123.2,478.08,115.2,19.2]}
+{"kind":"shape","id":"sh/elwba54j","slide":4,"name":"Rectangle 40","bbox":[782.4,497.28,110.4,19.2]}
+{"kind":"textbox","id":"sh/18nu50nu","slide":4,"name":"TextBox 41","text":"b=1, 10M","textPreview":"b=1, 10M","textChars":8,"textLines":1,"bbox":[782.4,497.28,110.4,19.2]}
+{"kind":"shape","id":"sh/0netcvm9","slide":4,"name":"Rectangle 42","bbox":[892.8,497.28,115.2,19.2]}
+{"kind":"textbox","id":"sh/rilczq5s","slide":4,"name":"TextBox 43","text":"800GB","textPreview":"800GB","textChars":5,"textLines":1,"bbox":[892.8,497.28,115.2,19.2]}
+{"kind":"shape","id":"sh/qhcb6l47","slide":4,"name":"Rectangle 44","bbox":[1008,497.28,115.2,19.2]}
+{"kind":"textbox","id":"sh/dknu10ny","slide":4,"name":"TextBox 45","text":"远超 HBM","textPreview":"远超 HBM","textChars":6,"textLines":1,"bbox":[1008,497.28,115.2,19.2]}
+{"kind":"shape","id":"sh/sjut8vmd","slide":4,"name":"Rectangle 46","bbox":[1123.2,497.28,115.2,19.2]}
+{"kind":"textbox","id":"sh/3elcv65w","slide":4,"name":"TextBox 47","text":"大量重算","textPreview":"大量重算","textChars":4,"textLines":1,"bbox":[1123.2,497.28,115.2,19.2]}
+{"kind":"shape","id":"sh/idcb2lob","slide":4,"name":"Rectangle 48","bbox":[782.4,516.48,110.4,19.2]}
+{"kind":"textbox","id":"sh/8jq9c72t","slide":4,"name":"TextBox 49","text":"b=32, 1M","textPreview":"b=32, 1M","textChars":8,"textLines":1,"bbox":[782.4,516.48,110.4,19.2]}
+{"kind":"shape","id":"sh/tkjq5c3e","slide":4,"name":"Rectangle 50","bbox":[892.8,516.48,115.2,19.2]}
+{"kind":"textbox","id":"sh/6x8rahk3","slide":4,"name":"TextBox 51","text":"2.56TB","textPreview":"2.56TB","textChars":6,"textLines":1,"bbox":[892.8,516.48,115.2,19.2]}
+{"kind":"shape","id":"sh/7ih83mlo","slide":4,"name":"Rectangle 52","bbox":[1008,516.48,115.2,19.2]}
+{"kind":"textbox","id":"sh/gna9gr25","slide":4,"name":"TextBox 53","text":"远超 HBM","textPreview":"远超 HBM","textChars":6,"textLines":1,"bbox":[1008,516.48,115.2,19.2]}
+{"kind":"shape","id":"sh/hoja9w3q","slide":4,"name":"Rectangle 54","bbox":[1123.2,516.48,115.2,19.2]}
+{"kind":"textbox","id":"sh/ulsrehkz","slide":4,"name":"TextBox 55","text":"极端重算","textPreview":"极端重算","textChars":4,"textLines":1,"bbox":[1123.2,516.48,115.2,19.2]}
+{"kind":"shape","id":"sh/vm1s7mlk","slide":4,"name":"Rectangle 56","bbox":[782.4,553.92,456,76.8]}
+{"kind":"shape","id":"sh/wr694nm1","slide":4,"name":"Rectangle 57","bbox":[782.4,553.92,4.8,76.8]}
+{"kind":"textbox","id":"sh/xsfqxs36","slide":4,"name":"TextBox 58","text":"判断  KV 无 SSD 后备时，“保留还是重算”是核心取舍；保留策略质量直接决定 1M/10M 长上下文的 TPOT 稳定性。","textPreview":"判断  KV 无 SSD 后备时，“保留还是重算”是核心取舍；保留策略质量直接决定 1M/10M 长上下文的 TPOT 稳定性。","textChars":64,"textLines":1,"bbox":[793.92,553.92,438.72,76.8]}
+{"kind":"textbox","id":"sh/do761ova","slide":4,"name":"TextBox 59","text":"KVPR, Jiang et al., ACL Findings 2025, arXiv:2411.17089","textPreview":"KVPR, Jiang et al., ACL Findings 2025, arXiv:2411.17089","textChars":55,"textLines":1,"bbox":[43.2,693.12,1190.4,21.12]}
+{"kind":"image","id":"im/zud83exk","slide":4,"name":"Picture 19","bbox":[790.08,97.7,440.64,157.88]}
+{"kind":"image","id":"im/kv69cze5","slide":4,"name":"Picture 21","bbox":[790.08,285.94,440.64,126.04]}
+{"kind":"notes","id":"nt/jyx0ra1s","slide":4,"text":""}
