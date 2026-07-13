@@ -1,0 +1,325 @@
+<mxfile host="app.diagrams.net" modified="2026-07-13T15:30:00.000Z" agent="opencode" version="24.0.0">
+  <diagram id="page1_parallel" name="1. 头尾并行">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="title" value="头尾并行：重算从首块推进，加载从尾部回拉，汇合后立即 prefill" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="1400" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="参考 KVPR (ACL 2025) 头尾并行重算思路，迁移到 NPU + SSD 场景" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#595959;" vertex="1" parent="1">
+          <mxGeometry x="100" y="60" width="1400" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="line1" value="" style="endArrow=none;html=1;strokeColor=#C7000B;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="50" y="95" as="sourcePoint"/><mxPoint x="1550" y="95" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== KV Token 序列（形象化） ===== -->
+        <mxCell id="kv_seq_label" value="KV Token 序列" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="120" width="80" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- token 块（头部 - 重算区，绿色） -->
+        <mxCell id="t0" value="t0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4CAF50;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="110" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t1" value="t1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4CAF50;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="152" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t2" value="t2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4CAF50;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="194" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t3" value="t3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4CAF50;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="236" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t4" value="t4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4CAF50;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="278" y="120" width="40" height="30" as="geometry"/></mxCell>
+
+        <!-- token 块（中间 - 汇合区，红色虚线框） -->
+        <mxCell id="t5" value="t5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;dashed=1;fontColor=#C7000B;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="340" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t6" value="t6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;dashed=1;fontColor=#C7000B;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="382" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t7" value="t7" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;dashed=1;fontColor=#C7000B;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="424" y="120" width="40" height="30" as="geometry"/></mxCell>
+
+        <!-- token 块（尾部 - 加载区，蓝色） -->
+        <mxCell id="t8" value="t8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4A90D9;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="486" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t9" value="t9" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4A90D9;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="528" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t10" value="t10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4A90D9;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="570" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t11" value="t11" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4A90D9;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="612" y="120" width="40" height="30" as="geometry"/></mxCell>
+        <mxCell id="t12" value="t12" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4A90D9;fontColor=#FFFFFF;fontStyle=1;fontSize=9;" vertex="1" parent="1"><mxGeometry x="654" y="120" width="40" height="30" as="geometry"/></mxCell>
+
+        <!-- 区域标签 -->
+        <mxCell id="head_label" value="← 头部（重算产出）" style="text;html=1;align=center;fontSize=9;fontColor=#4CAF50;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="110" y="155" width="210" height="20" as="geometry"/></mxCell>
+        <mxCell id="meet_label" value="汇合点" style="text;html=1;align=center;fontSize=9;fontColor=#C7000B;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="340" y="155" width="130" height="20" as="geometry"/></mxCell>
+        <mxCell id="tail_label" value="尾部（SSD/远端加载） →" style="text;html=1;align=center;fontSize=9;fontColor=#4A90D9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="486" y="155" width="210" height="20" as="geometry"/></mxCell>
+
+        <!-- 汇合点竖线 -->
+        <mxCell id="meet_line" value="" style="endArrow=none;html=1;strokeColor=#C7000B;strokeWidth=2;dashed=1;dashPattern=8 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="470" y="115" as="sourcePoint"/><mxPoint x="470" y="750" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== 时间轴 ===== -->
+        <mxCell id="time_arrow" value="" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="100" y="220" as="sourcePoint"/><mxPoint x="900" y="220" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="time_label" value="时间 →" style="text;html=1;align=left;fontSize=10;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="910" y="210" width="50" height="20" as="geometry"/></mxCell>
+
+        <!-- ===== 路径 1：AIC 头部重算 ===== -->
+        <mxCell id="aic_box" value="AIC&#xa;(cube core)&#xa;计算 stream" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontStyle=1;fontSize=9;align=center;" vertex="1" parent="1">
+          <mxGeometry x="20" y="280" width="70" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- 重算过程：逐 token 推进 -->
+        <mxCell id="r1" value="重算 t0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=8;" vertex="1" parent="1"><mxGeometry x="110" y="280" width="70" height="35" as="geometry"/></mxCell>
+        <mxCell id="r2" value="重算 t1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=8;" vertex="1" parent="1"><mxGeometry x="190" y="280" width="70" height="35" as="geometry"/></mxCell>
+        <mxCell id="r3" value="重算 t2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=8;" vertex="1" parent="1"><mxGeometry x="270" y="280" width="70" height="35" as="geometry"/></mxCell>
+        <mxCell id="r4" value="重算 t3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=8;" vertex="1" parent="1"><mxGeometry x="350" y="280" width="70" height="35" as="geometry"/></mxCell>
+
+        <!-- 重算箭头 -->
+        <mxCell id="r_arr1" value="" style="endArrow=classic;html=1;strokeColor=#4CAF50;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="180" y="297" as="sourcePoint"/><mxPoint x="190" y="297" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="r_arr2" value="" style="endArrow=classic;html=1;strokeColor=#4CAF50;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="260" y="297" as="sourcePoint"/><mxPoint x="270" y="297" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="r_arr3" value="" style="endArrow=classic;html=1;strokeColor=#4CAF50;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="340" y="297" as="sourcePoint"/><mxPoint x="350" y="297" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- 等待 -->
+        <mxCell id="wait1" value="等待&#xa;汇合" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#999999;fontSize=8;dashed=1;" vertex="1" parent="1"><mxGeometry x="430" y="280" width="60" height="35" as="geometry"/></mxCell>
+
+        <!-- prefill 开始 -->
+        <mxCell id="prefill1" value="Prefill 剩余 token&#xa;汇合后立即开始&#xa;num_computed_tokens 更新" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;fontColor=#C7000B;fontStyle=1;fontSize=10;" vertex="1" parent="1"><mxGeometry x="500" y="270" width="400" height="55" as="geometry"/></mxCell>
+
+        <!-- 重算方向 -->
+        <mxCell id="recomp_dir" value="重算方向 →（从首块往后）" style="endArrow=classic;html=1;strokeColor=#4CAF50;strokeWidth=1.5;fontColor=#4CAF50;fontSize=9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="110" y="340" as="sourcePoint"/><mxPoint x="420" y="340" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== 路径 2：AIV 尾部加载 ===== -->
+        <mxCell id="aiv_box" value="AIV&#xa;(load stream)&#xa;异步加载" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontStyle=1;fontSize=9;align=center;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="70" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- 加载过程：逐 token 回拉 -->
+        <mxCell id="l1" value="加载 t12" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontSize=8;" vertex="1" parent="1"><mxGeometry x="350" y="420" width="70" height="35" as="geometry"/></mxCell>
+        <mxCell id="l2" value="加载 t11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontSize=8;" vertex="1" parent="1"><mxGeometry x="270" y="420" width="70" height="35" as="geometry"/></mxCell>
+        <mxCell id="l3" value="加载 t10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontSize=8;" vertex="1" parent="1"><mxGeometry x="190" y="420" width="70" height="35" as="geometry"/></mxCell>
+        <mxCell id="l4" value="加载 t9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontSize=8;" vertex="1" parent="1"><mxGeometry x="110" y="420" width="70" height="35" as="geometry"/></mxCell>
+
+        <!-- 加载箭头（从右往左） -->
+        <mxCell id="l_arr1" value="" style="endArrow=classic;html=1;strokeColor=#4A90D9;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="350" y="437" as="sourcePoint"/><mxPoint x="340" y="437" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="l_arr2" value="" style="endArrow=classic;html=1;strokeColor=#4A90D9;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="270" y="437" as="sourcePoint"/><mxPoint x="260" y="437" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="l_arr3" value="" style="endArrow=classic;html=1;strokeColor=#4A90D9;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="190" y="437" as="sourcePoint"/><mxPoint x="180" y="437" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- 完成 -->
+        <mxCell id="done2" value="完成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#999999;fontSize=8;dashed=1;" vertex="1" parent="1"><mxGeometry x="430" y="420" width="60" height="35" as="geometry"/></mxCell>
+
+        <!-- 加载方向 -->
+        <mxCell id="load_dir" value="← 加载方向（从尾部往前）" style="endArrow=classic;html=1;strokeColor=#4A90D9;strokeWidth=1.5;fontColor=#4A90D9;fontSize=9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="480" as="sourcePoint"/><mxPoint x="110" y="480" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== 数据流标注 ===== -->
+        <mxCell id="ssd_icon" value="SSD / 远端&#xa;（mooncake connector）" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FF9800;fontColor=#FF9800;fontSize=9;size=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="410" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ssd_arrow" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#FF9800;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="530" y="437" as="sourcePoint"/><mxPoint x="430" y="437" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="input_icon" value="输入 token&#xa;（已有 activation）" style="shape=document;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=9;boundedLbl=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="270" width="120" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="input_arrow" value="" style="endArrow=classic;html=1;strokeColor=#4CAF50;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="530" y="297" as="sourcePoint"/><mxPoint x="430" y="297" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== 汇合说明 ===== -->
+        <mxCell id="meet_box" value="汇合点&#xa;&#xa;• 重算产出 t0-t4 的 KV&#xa;• 加载产出 t8-t12 的 KV&#xa;• 汇合后 t0-t12 全部就绪&#xa;• 调度器更新 num_computed_tokens&#xa;• 立即开始剩余 prefill" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;fontColor=#333333;fontSize=9;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="600" y="330" width="300" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="meet_conn" value="" style="endArrow=classic;html=1;strokeColor=#C7000B;strokeWidth=1;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="470" y="360" as="sourcePoint"/><mxPoint x="600" y="380" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== 对比：串行 vs 并行 ===== -->
+        <mxCell id="compare_title" value="对比：串行加载 vs 头尾并行" style="text;html=1;align=left;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="50" y="550" width="300" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- 串行 -->
+        <mxCell id="serial_label" value="串行加载（当前）" style="text;html=1;align=left;fontSize=10;fontColor=#999999;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="50" y="585" width="120" height="20" as="geometry"/></mxCell>
+        <mxCell id="serial_load" value="SSD 加载全部 KV" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#999999;fontSize=9;" vertex="1" parent="1"><mxGeometry x="50" y="610" width="350" height="30" as="geometry"/></mxCell>
+        <mxCell id="serial_prefill" value="Prefill" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#999999;fontSize=9;" vertex="1" parent="1"><mxGeometry x="410" y="610" width="100" height="30" as="geometry"/></mxCell>
+        <mxCell id="serial_arrow" value="" style="endArrow=classic;html=1;strokeColor=#999999;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="400" y="625" as="sourcePoint"/><mxPoint x="410" y="625" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="serial_time" value="TTFT = 加载时间 + prefill 时间" style="text;html=1;align=left;fontSize=8;fontColor=#999999;" vertex="1" parent="1"><mxGeometry x="50" y="645" width="300" height="15" as="geometry"/></mxCell>
+
+        <!-- 并行 -->
+        <mxCell id="par_label" value="头尾并行（目标）" style="text;html=1;align=left;fontSize=10;fontColor=#333333;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="50" y="670" width="120" height="20" as="geometry"/></mxCell>
+        <mxCell id="par_recomp" value="头部重算" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=9;" vertex="1" parent="1"><mxGeometry x="50" y="695" width="170" height="30" as="geometry"/></mxCell>
+        <mxCell id="par_load" value="尾部加载" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontSize=9;" vertex="1" parent="1"><mxGeometry x="230" y="695" width="170" height="30" as="geometry"/></mxCell>
+        <mxCell id="par_prefill" value="Prefill" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;fontColor=#C7000B;fontSize=9;" vertex="1" parent="1"><mxGeometry x="410" y="695" width="100" height="30" as="geometry"/></mxCell>
+        <mxCell id="par_arrow1" value="" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="400" y="710" as="sourcePoint"/><mxPoint x="410" y="710" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="par_time" value="TTFT = max(重算, 加载) + prefill 时间  ←  更短" style="text;html=1;align=left;fontSize=8;fontColor=#4CAF50;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="50" y="730" width="400" height="15" as="geometry"/></mxCell>
+
+        <!-- ===== 判断框 ===== -->
+        <mxCell id="judge_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="600" y="550" width="950" height="60" as="geometry"/></mxCell>
+        <mxCell id="judge_bar" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C7000B;strokeColor=#C7000B;" vertex="1" parent="1"><mxGeometry x="600" y="550" width="6" height="60" as="geometry"/></mxCell>
+        <mxCell id="judge_text" value="判断  重算从首块推进、加载从尾部回拉，两头并行。汇合后 KV 全部就绪，立即开始 prefill。TTIT 从「加载时间 + prefill」降为「max(重算, 加载) + prefill」。" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#000000;spacingLeft=15;" vertex="1" parent="1"><mxGeometry x="620" y="550" width="920" height="60" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page2_async" name="2. 异步组件">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="title2" value="异步组件：load_stream + calc_stream 双流并发" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="100" y="20" width="1400" height="40" as="geometry"/></mxCell>
+        <mxCell id="subtitle2" value="复用 vllm-ascend 现有基础设施，两条 NPU stream 天然并发" style="text;html=1;align=center;fontSize=11;fontColor=#595959;" vertex="1" parent="1"><mxGeometry x="100" y="60" width="1400" height="25" as="geometry"/></mxCell>
+        <mxCell id="line2" value="" style="endArrow=none;html=1;strokeColor=#C7000B;strokeWidth=2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="50" y="95" as="sourcePoint"/><mxPoint x="1550" y="95" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- ===== calc_stream（重算路径） ===== -->
+        <mxCell id="calc_title" value="calc_stream（计算流）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="50" y="120" width="700" height="35" as="geometry"/></mxCell>
+
+        <mxCell id="calc_input" value="输入 token&#xa;(activation)&#xa;已在 HBM" style="shape=document;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=9;" vertex="1" parent="1"><mxGeometry x="80" y="180" width="100" height="60" as="geometry"/></mxCell>
+
+        <mxCell id="calc_fia" value="FIA prefill kernel&#xa;&#xa;• 复用现有 prefill 算子&#xa;• 逐层计算 KV&#xa;• AIC 做 QK/PV matmul&#xa;• AIV 做 softmax" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#333333;fontSize=9;align=left;spacingLeft=10;" vertex="1" parent="1"><mxGeometry x="220" y="170" width="200" height="100" as="geometry"/></mxCell>
+
+        <mxCell id="calc_kv" value="头部 KV&#xa;产出" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=9;size=10;" vertex="1" parent="1"><mxGeometry x="470" y="175" width="100" height="50" as="geometry"/></mxCell>
+
+        <mxCell id="calc_prefill" value="Prefill&#xa;剩余 token" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;fontColor=#C7000B;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="620" y="175" width="100" height="50" as="geometry"/></mxCell>
+
+        <!-- 箭头 -->
+        <mxCell id="ca1" value="" style="endArrow=classic;html=1;strokeColor=#333333;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="180" y="210" as="sourcePoint"/><mxPoint x="220" y="210" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="ca2" value="" style="endArrow=classic;html=1;strokeColor=#333333;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="420" y="210" as="sourcePoint"/><mxPoint x="470" y="210" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="ca3" value="" style="endArrow=classic;html=1;strokeColor=#333333;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="570" y="210" as="sourcePoint"/><mxPoint x="620" y="210" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- ===== load_stream（加载路径） ===== -->
+        <mxCell id="load_title" value="load_stream（异步加载流）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="50" y="320" width="700" height="35" as="geometry"/></mxCell>
+
+        <mxCell id="load_ssd" value="SSD / 远端&#xa;KV cache" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FF9800;fontColor=#FF9800;fontSize=9;size=10;" vertex="1" parent="1"><mxGeometry x="80" y="385" width="100" height="60" as="geometry"/></mxCell>
+
+        <mxCell id="load_conn" value="mooncake connector&#xa;&#xa;• load_kv_layer 逐层加载&#xa;• connector.start_load_kv()&#xa;• connector.wait_for_layer_load()&#xa;• 异步 copy_ 到 HBM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#333333;fontSize=9;align=left;spacingLeft=10;" vertex="1" parent="1"><mxGeometry x="220" y="375" width="200" height="100" as="geometry"/></mxCell>
+
+        <mxCell id="load_hbm" value="尾部 KV&#xa;写入 HBM" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontSize=9;size=10;" vertex="1" parent="1"><mxGeometry x="470" y="380" width="100" height="50" as="geometry"/></mxCell>
+
+        <mxCell id="la1" value="" style="endArrow=classic;html=1;strokeColor=#333333;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="180" y="415" as="sourcePoint"/><mxPoint x="220" y="415" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="la2" value="" style="endArrow=classic;html=1;strokeColor=#333333;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="420" y="415" as="sourcePoint"/><mxPoint x="470" y="415" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- ===== 并发标记 ===== -->
+        <mxCell id="parallel_box" value="双流并发&#xa;calc_stream 和 load_stream 独立运行&#xa;无需同步，各自推进" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;fontColor=#C7000B;fontStyle=1;fontSize=10;dashed=1;" vertex="1" parent="1"><mxGeometry x="580" y="320" width="200" height="60" as="geometry"/></mxCell>
+
+        <!-- ===== 调度器 ===== -->
+        <mxCell id="scheduler_title" value="调度器适配" style="text;html=1;align=left;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="850" y="120" width="200" height="25" as="geometry"/></mxCell>
+
+        <mxCell id="scheduler_box" value="Scheduler&#xa;&#xa;• 检测 external_computed_tokens > 0&#xa;• 设置 load_kv_async = True&#xa;• 同时启动两条路径：&#xa;  - calc_stream: 头部重算&#xa;  - load_stream: 尾部加载&#xa;• 汇合后更新&#xa;  num_computed_tokens&#xa;• 立即开始剩余 prefill" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#333333;fontSize=9;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1"><mxGeometry x="850" y="150" width="300" height="220" as="geometry"/></mxCell>
+
+        <!-- 调度器到两个 stream 的连接 -->
+        <mxCell id="sched_calc" value="启动重算" style="endArrow=classic;html=1;strokeColor=#4CAF50;strokeWidth=1;dashed=1;fontColor=#4CAF50;fontSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="850" y="200" as="sourcePoint"/><mxPoint x="420" y="200" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="sched_load" value="启动加载" style="endArrow=classic;html=1;strokeColor=#4A90D9;strokeWidth=1;dashed=1;fontColor=#4A90D9;fontSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="850" y="380" as="sourcePoint"/><mxPoint x="420" y="400" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- ===== NPU 硬件映射 ===== -->
+        <mxCell id="npu_title" value="NPU 硬件映射" style="text;html=1;align=left;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="850" y="420" width="200" height="25" as="geometry"/></mxCell>
+
+        <mxCell id="npu_aic" value="AIC (cube core)&#xa;• QK matmul&#xa;• PV matmul&#xa;• 走 calc_stream" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=9;align=left;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="850" y="450" width="180" height="80" as="geometry"/></mxCell>
+
+        <mxCell id="npu_aiv" value="AIV (vector core)&#xa;• softmax + rescale&#xa;• MTE2 读 KV from GM&#xa;• 走 load_stream" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontSize=9;align=left;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="1050" y="450" width="180" height="80" as="geometry"/></mxCell>
+
+        <mxCell id="npu_independent" value="独立管道&#xa;天然 overlap" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;fontColor=#C7000B;fontSize=8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1030" y="440" width="100" height="20" as="geometry"/></mxCell>
+
+        <!-- ===== 判断框 ===== -->
+        <mxCell id="j2_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="50" y="600" width="1500" height="50" as="geometry"/></mxCell>
+        <mxCell id="j2_bar" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C7000B;strokeColor=#C7000B;" vertex="1" parent="1"><mxGeometry x="50" y="600" width="6" height="50" as="geometry"/></mxCell>
+        <mxCell id="j2_text" value="判断  复用 vllm-ascend 现有 load_stream + FIA prefill kernel + mooncake connector，两条 NPU stream 天然并发。调度器扩展 load_kv_async 为双路径启动。零硬件改动，改动集中在调度器和 connector 层。" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#000000;spacingLeft=15;" vertex="1" parent="1"><mxGeometry x="70" y="600" width="1470" height="50" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="page3_hotkv" name="3. 高热度 KV 常驻">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="title3" value="高热度 KV 常驻：P/D 实例都保留，降低加载、重算和传输三重压力" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="100" y="20" width="1400" height="40" as="geometry"/></mxCell>
+        <mxCell id="subtitle3" value="attention 权重高的 KV 常驻 HBM，不走 SSD、不重算、不在 P/D 间传输" style="text;html=1;align=center;fontSize=11;fontColor=#595959;" vertex="1" parent="1"><mxGeometry x="100" y="60" width="1400" height="25" as="geometry"/></mxCell>
+        <mxCell id="line3" value="" style="endArrow=none;html=1;strokeColor=#C7000B;strokeWidth=2;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="50" y="95" as="sourcePoint"/><mxPoint x="1550" y="95" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== HBM 空间示意 ===== -->
+        <mxCell id="hbm_title" value="HBM（64GB）" style="text;html=1;align=center;fontSize=12;fontStyle=1;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="50" y="120" width="200" height="25" as="geometry"/></mxCell>
+
+        <!-- HBM 大框 -->
+        <mxCell id="hbm_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BFBFBF;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="50" y="150" width="700" height="400" as="geometry"/></mxCell>
+
+        <!-- 高热度 KV 区 -->
+        <mxCell id="hot_title" value="高热度 KV（常驻区）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;fontColor=#C7000B;fontStyle=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="70" y="170" width="660" height="30" as="geometry"/></mxCell>
+
+        <!-- 高热度 token 块 -->
+        <mxCell id="hot1" value="t0&#xa;system&#xa;prompt&#xa;🔥" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7000B;fontColor=#FFFFFF;fontSize=8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="80" y="210" width="80" height="60" as="geometry"/></mxCell>
+        <mxCell id="hot2" value="t1&#xa;few-shot&#xa;🔥" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7000B;fontColor=#FFFFFF;fontSize=8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="165" y="210" width="80" height="60" as="geometry"/></mxCell>
+        <mxCell id="hot3" value="t5&#xa;heavy&#xa;hitter&#xa;🔥" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7000B;fontColor=#FFFFFF;fontSize=8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="250" y="210" width="80" height="60" as="geometry"/></mxCell>
+        <mxCell id="hot4" value="t12&#xa;recent&#xa;🔥" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7000B;fontColor=#FFFFFF;fontSize=8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="335" y="210" width="80" height="60" as="geometry"/></mxCell>
+        <mxCell id="hot5" value="t13&#xa;recent&#xa;🔥" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7000B;fontColor=#FFFFFF;fontSize=8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="420" y="210" width="80" height="60" as="geometry"/></mxCell>
+
+        <!-- 低热度 KV 区 -->
+        <mxCell id="cold_title" value="低热度 KV（可 offload / 可重算）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#999999;fontStyle=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="70" y="290" width="660" height="30" as="geometry"/></mxCell>
+
+        <!-- 低热度 token 块 -->
+        <mxCell id="cold1" value="t2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E0E0;strokeColor=#BFBFBF;fontColor=#999999;fontSize=8;" vertex="1" parent="1"><mxGeometry x="80" y="330" width="60" height="40" as="geometry"/></mxCell>
+        <mxCell id="cold2" value="t3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E0E0;strokeColor=#BFBFBF;fontColor=#999999;fontSize=8;" vertex="1" parent="1"><mxGeometry x="145" y="330" width="60" height="40" as="geometry"/></mxCell>
+        <mxCell id="cold3" value="t6" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E0E0;strokeColor=#BFBFBF;fontColor=#999999;fontSize=8;" vertex="1" parent="1"><mxGeometry x="210" y="330" width="60" height="40" as="geometry"/></mxCell>
+        <mxCell id="cold4" value="t7" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E0E0;strokeColor=#BFBFBF;fontColor=#999999;fontSize=8;" vertex="1" parent="1"><mxGeometry x="275" y="330" width="60" height="40" as="geometry"/></mxCell>
+        <mxCell id="cold5" value="t8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E0E0;strokeColor=#BFBFBF;fontColor=#999999;fontSize=8;" vertex="1" parent="1"><mxGeometry x="340" y="330" width="60" height="40" as="geometry"/></mxCell>
+        <mxCell id="cold6" value="t9" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E0E0;strokeColor=#BFBFBF;fontColor=#999999;fontSize=8;" vertex="1" parent="1"><mxGeometry x="405" y="330" width="60" height="40" as="geometry"/></mxCell>
+        <mxCell id="cold7" value="..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#999999;fontSize=8;" vertex="1" parent="1"><mxGeometry x="470" y="330" width="60" height="40" as="geometry"/></mxCell>
+
+        <!-- 低热度箭头到 SSD -->
+        <mxCell id="cold_to_ssd" value="可 offload" style="endArrow=classic;html=1;strokeColor=#FF9800;strokeWidth=1.5;fontColor=#FF9800;fontSize=9;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="200" y="380" as="sourcePoint"/><mxPoint x="200" y="480" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- SSD -->
+        <mxCell id="ssd_box" value="SSD / 远端存储&#xa;低热度 KV offload" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FF9800;fontColor=#FF9800;fontSize=9;size=10;" vertex="1" parent="1"><mxGeometry x="120" y="480" width="160" height="60" as="geometry"/></mxCell>
+
+        <!-- 重算路径 -->
+        <mxCell id="cold_to_recomp" value="可重算" style="endArrow=classic;html=1;strokeColor=#4CAF50;strokeWidth=1.5;fontColor=#4CAF50;fontSize=9;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="450" y="380" as="sourcePoint"/><mxPoint x="450" y="480" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="recomp_box" value="重算&#xa;（cube core）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="400" y="480" width="120" height="60" as="geometry"/></mxCell>
+
+        <!-- ===== P/D 实例 ===== -->
+        <mxCell id="pd_title" value="P/D 实例都保留高热度 KV" style="text;html=1;align=center;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="850" y="120" width="500" height="25" as="geometry"/></mxCell>
+
+        <!-- P 实例 -->
+        <mxCell id="p_box" value="P 实例（Prefill）&#xa;HBM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontStyle=1;fontSize=10;" vertex="1" parent="1"><mxGeometry x="850" y="160" width="300" height="180" as="geometry"/></mxCell>
+        <mxCell id="p_hot" value="🔥 高热度 KV 常驻&#xa;不走 SSD / 不重算" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C7000B;fontColor=#FFFFFF;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="870" y="195" width="260" height="35" as="geometry"/></mxCell>
+        <mxCell id="p_low" value="低热度 KV&#xa;按需加载/重算" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#999999;fontSize=9;" vertex="1" parent="1"><mxGeometry x="870" y="240" width="260" height="35" as="geometry"/></mxCell>
+        <mxCell id="p_skip" value="connector 跳过常驻 block&#xa;不 save / 不 load" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;fontColor=#C7000B;fontSize=8;dashed=1;" vertex="1" parent="1"><mxGeometry x="870" y="285" width="260" height="35" as="geometry"/></mxCell>
+
+        <!-- D 实例 -->
+        <mxCell id="d_box" value="D 实例（Decode）&#xa;HBM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontStyle=1;fontSize=10;" vertex="1" parent="1"><mxGeometry x="1200" y="160" width="300" height="180" as="geometry"/></mxCell>
+        <mxCell id="d_hot" value="🔥 高热度 KV 常驻&#xa;不走 SSD / 不重算" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C7000B;fontColor=#FFFFFF;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1220" y="195" width="260" height="35" as="geometry"/></mxCell>
+        <mxCell id="d_low" value="低热度 KV&#xa;按需加载/重算" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#999999;fontSize=9;" vertex="1" parent="1"><mxGeometry x="1220" y="240" width="260" height="35" as="geometry"/></mxCell>
+        <mxCell id="d_skip" value="connector 跳过常驻 block&#xa;不 save / 不 load" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;fontColor=#C7000B;fontSize=8;dashed=1;" vertex="1" parent="1"><mxGeometry x="1220" y="285" width="260" height="35" as="geometry"/></mxCell>
+
+        <!-- P→D 传输 -->
+        <mxCell id="pd_transfer" value="P/D 间传输&#xa;（仅低热度 KV）" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#FF9800;strokeWidth=1.5;fontColor=#FF9800;fontSize=9;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1150" y="255" as="sourcePoint"/><mxPoint x="1200" y="255" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- 高热度 KV 不传输标记 -->
+        <mxCell id="no_transfer" value="高热度 KV ❌ 不传输" style="text;html=1;align=center;fontSize=9;fontColor=#C7000B;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1130" y="220" width="140" height="20" as="geometry"/></mxCell>
+
+        <!-- ===== KV cache manager ===== -->
+        <mxCell id="mgr_title" value="KV cache manager 热度标记机制" style="text;html=1;align=left;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="850" y="400" width="400" height="25" as="geometry"/></mxCell>
+
+        <mxCell id="mgr_box" value="KV cache manager&#xa;&#xa;• attention 计算时统计每 token 权重&#xa;• 权重高的 block 标记 hot_pinned=True&#xa;• hot_pinned block 不参与驱逐&#xa;• hot_pinned block 不 offload 到 SSD&#xa;• connector 跳过 hot_pinned 的 save/load&#xa;• 定期更新热度排名（滑动窗口）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#BFBFBF;fontColor=#333333;fontSize=9;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1"><mxGeometry x="850" y="430" width="400" height="160" as="geometry"/></mxCell>
+
+        <!-- 连接到 HBM -->
+        <mxCell id="mgr_conn" value="" style="endArrow=classic;html=1;strokeColor=#C7000B;strokeWidth=1;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="850" y="500" as="sourcePoint"/><mxPoint x="750" y="300" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- ===== 三重压力降低 ===== -->
+        <mxCell id="pressure_title" value="三重压力降低" style="text;html=1;align=left;fontSize=13;fontStyle=1;fontColor=#000000;" vertex="1" parent="1"><mxGeometry x="50" y="600" width="200" height="25" as="geometry"/></mxCell>
+
+        <mxCell id="p1" value="① 加载压力 ↓&#xa;高热度不走 SSD 加载&#xa;SSD 加载量减少 50%+" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontColor=#4A90D9;fontSize=9;align=left;spacingLeft=10;" vertex="1" parent="1"><mxGeometry x="50" y="630" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="p2" value="② 重算压力 ↓&#xa;高热度不触发重算&#xa;重算只针对低热度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;fontColor=#4CAF50;fontSize=9;align=left;spacingLeft=10;" vertex="1" parent="1"><mxGeometry x="290" y="630" width="220" height="60" as="geometry"/></mxCell>
+        <mxCell id="p3" value="③ 传输压力 ↓&#xa;高热度不在 P/D 间传输&#xa;connector 跳过常驻 block" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FF9800;fontColor=#FF9800;fontSize=9;align=left;spacingLeft=10;" vertex="1" parent="1"><mxGeometry x="530" y="630" width="220" height="60" as="geometry"/></mxCell>
+
+        <!-- ===== 判断框 ===== -->
+        <mxCell id="j3_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEBEC;strokeColor=#C7000B;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="50" y="730" width="1500" height="50" as="geometry"/></mxCell>
+        <mxCell id="j3_bar" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C7000B;strokeColor=#C7000B;" vertex="1" parent="1"><mxGeometry x="50" y="730" width="6" height="50" as="geometry"/></mxCell>
+        <mxCell id="j3_text" value="判断  高热度 KV 常驻 HBM，P/D 实例都保留——同时降低加载、重算和传输三重压力。热度标记在 KV cache manager 层实现，connector 跳过常驻 block，零硬件改动。" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#000000;spacingLeft=15;" vertex="1" parent="1"><mxGeometry x="70" y="730" width="1470" height="50" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
