@@ -45,11 +45,11 @@ LLM 推理的两个阶段具有不同的硬件特征：
 
 作者用线性模型描述一次 iteration 的时间：
 
-\[
-T_{iter}=\alpha+\beta n_{tok}
-\]
+$$
+T_{\mathrm{iter}} = \alpha + \beta n_{\mathrm{tok}}
+$$
 
-其中 \(\alpha\) 是一次 batch 的固定成本，\(\beta\) 是每增加一个 token 的边际成本。\(\beta\) 会随 GPU 带宽、模型规模和 batch 中 Decode 比例 \(r\) 改变。
+其中 $\alpha$ 是一次 batch 的固定成本，$\beta$ 是每增加一个 token 的边际成本。$\beta$ 会随 GPU 带宽、模型规模和 batch 中 Decode 比例 $r$ 改变。
 
 关键实验发现：
 
@@ -77,23 +77,23 @@ k 个请求完成，形成 k 个空闲 slot
 恢复满 batch Decode
 ```
 
-阈值 \(k\) 控制吞吐与延迟：
+阈值 $k$ 控制吞吐与延迟：
 
-- \(k\) 太小：Prefill 切换频繁，固定启动成本无法摊薄。
-- \(k\) 太大：空闲 slot 等待时间过长，新请求 TTFT 增大。
+- $k$ 太小：Prefill 切换频繁，固定启动成本无法摊薄。
+- $k$ 太大：空闲 slot 等待时间过长，新请求 TTFT 增大。
 
-作者定义归一化阈值 \(\theta=k/N\)，在常数 hazard rate（CFR）假设下推导基础阈值 \(\theta_0\)：
+作者定义归一化阈值 $\theta=k/N$，在常数 hazard rate（CFR）假设下推导基础阈值 $\theta_0$：
 
-\[
-\frac{\theta_0}{1-\theta_0}+\ln(1-\theta_0)
-=\frac{p_0\alpha_p}{\alpha_d}
-\]
+$$
+\frac{\theta_0}{1-\theta_0} + \ln(1-\theta_0)
+= \frac{p_0\alpha_p}{\alpha_d}
+$$
 
-对于更符合真实 workload 的递增 hazard rate（IFR），作者再加入正向修正 \(\Delta\theta\)。如果请求运行得越久、越可能在近期结束，系统就可以等待更多 Decode 请求完成后再切换到 Prefill。
+对于更符合真实 workload 的递增 hazard rate（IFR），作者再加入正向修正 $\Delta\theta$。如果请求运行得越久、越可能在近期结束，系统就可以等待更多 Decode 请求完成后再切换到 Prefill。
 
 #### Memory-Safe Batch Sizing
 
-作者根据 KV cache 容量、输入长度分布和可接受 OOM 概率推导安全 batch size \(N^*\)，并增加运行时 KV-aware gate：如果当前 KV 余量不足，就推迟 Decode→Prefill 切换。
+作者根据 KV cache 容量、输入长度分布和可接受 OOM 概率推导安全 batch size $N^*$，并增加运行时 KV-aware gate：如果当前 KV 余量不足，就推迟 Decode→Prefill 切换。
 
 #### EB+ 在线选择 MB/EB
 
@@ -107,20 +107,24 @@ MB 减少 kernel 启动次数带来的固定成本优势
 
 核心判据可概括为：
 
-\[
-\underbrace{\hat\beta^e_{MB}(\hat r)-\beta^w_{EB}}_{\text{P/D 混部的边际成本差}}
+$$
+\hat{\beta}^{e}_{\mathrm{MB}}(\hat r) - \beta^{w}_{\mathrm{EB}}
 >
-\underbrace{\frac{1}{N_{obs}(\hat\mu_L+\hat\mu_O)}
-\left[
-\frac{\alpha_p+\alpha_d\hat\zeta\hat\mu_O}{\hat\theta_0}
--\alpha_{MB}(1+\hat\mu_O)
-\right]}_{\text{MB 的固定成本摊销优势}}
-\]
+\frac{
+\dfrac{\alpha_p + \alpha_d\hat{\zeta}\hat{\mu}_O}{\hat{\theta}_0}
+- \alpha_{\mathrm{MB}}(1 + \hat{\mu}_O)
+}{
+N_{\mathrm{obs}}(\hat{\mu}_L + \hat{\mu}_O)
+}
+$$
+
+- 左侧：P/D 混部带来的边际成本差。
+- 右侧：MB 减少 kernel 启动次数带来的固定成本摊销优势。
 
 左侧更大时选择 EB，否则选择 MB：
 
-- 低负载时 \(N_{obs}\) 小，MB 的固定成本优势明显，EB+ 倾向 MB。
-- 高负载时右侧随 \(1/N_{obs}\) 缩小，带宽干扰占主导，EB+ 更可能切换到 EB。
+- 低负载时 $N_{\mathrm{obs}}$ 小，MB 的固定成本优势明显，EB+ 倾向 MB。
+- 高负载时右侧随 $1/N_{\mathrm{obs}}$ 缩小，带宽干扰占主导，EB+ 更可能切换到 EB。
 - 控制器通过近期输入/输出长度的滑动窗口在线估计 workload 参数。
 
 工程实现主要修改 vLLM 调度器、在线统计和内存安全控制，PagedAttention kernel 保持不变。
@@ -199,9 +203,9 @@ Nexus 使用 CUDA Green Context 动态划分 SM：
 
 Nexus 将每个阶段的时间建模为各 operator 的 compute/memory 瓶颈之和：
 
-\[
-T_{phase}=\sum_i\max(T_i^{compute},T_i^{mem})
-\]
+$$
+T_{\mathrm{phase}} = \sum_i \max\left(T_i^{\mathrm{compute}}, T_i^{\mathrm{mem}}\right)
+$$
 
 - Compute latency 使用“反比例缩放 + 饱和后衰减”描述 SM scaling。
 - Decode memory latency根据 P/D 并发时的内存流量比例估计有效带宽。
@@ -210,7 +214,7 @@ T_{phase}=\sum_i\max(T_i^{compute},T_i^{mem})
 
 #### 稳定控制与阶段专用调度器
 
-- 只有当新旧 SM 比例差超过阈值 \(\delta\) 时才重配置，避免频繁抖动。
+- 只有当新旧 SM 比例差超过阈值 $\delta$ 时才重配置，避免频繁抖动。
 - Prefill 使用带等待时间补偿的 Shortest Prompt First，减少 HoL blocking。
 - Decode 使用 FCFS，保证公平和低调度开销。
 
@@ -275,7 +279,7 @@ GPU kernel 的 thread block 数量通常不能整除 SM 数量，最后一轮只
 
 Mixed batch 通常先容纳 Decode token，再把剩余 token budget 分配给 Prefill。长 prompt 被拆成多个 chunk 后，后续 chunk 需要重新读取前面 chunk 的 KV。
 
-若需要 \(N\) 个 chunk 才能完成 Prefill，累积 KV reload 次数呈 \(N(N+1)/2\) 增长：
+若需要 $N$ 个 chunk 才能完成 Prefill，累积 KV reload 次数呈 $N(N+1)/2$ 增长：
 
 - chunk 小：TPOT 较低，但 wave quantization 严重、Prefill 吞吐低、TTFT 高。
 - chunk 大：Prefill 更快，但会阻塞 Decode，TPOT 上升。
@@ -365,8 +369,8 @@ Bullet 通过修改后的 `libsmctrl` 给 CUDA stream 设置 SM mask：
 控制面开销：
 
 - Metadata 收发平均 0.21 ms。
-- 性能预测平均 10.2 μs。
-- SM 重配置平均 4.1 μs。
+- 性能预测平均 10.2 微秒。
+- SM 重配置平均 4.1 微秒。
 
 ### 3.4 适用边界
 
